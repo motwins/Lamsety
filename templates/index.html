@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Lamsety.AI{% endblock %}
+{% block content %}
+
+<section class="hero" id="top">
+  <div class="hero-card">
+    <h1>اكتشفي بشرتك بذكاء اصطناعي</h1>
+    <p class="hero-sub">
+      تحليل فوري لمستوى التصبغ وتفاوت اللون — مع تقرير PDF وتوصيات عناية تجميلية مخصصة.
+      <br>
+      <b>خصوصية كاملة:</b> لا يتم حفظ الصور إطلاقًا.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#start">ابدئي التحليل مجانًا ✨</a>
+      <a class="btn btn-ghost" href="{{ url_for('privacy') }}">اعرفي سياسة الخصوصية</a>
+    </div>
+
+    <div class="pills">
+      <span class="pill">بدون تسجيل</span>
+      <span class="pill">حذف تلقائي للصور</span>
+      <span class="pill">نسخة تجريبية</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>تحليل ذكي</h3>
+    <p>محرك يحسب مؤشرات التصبغ وتفاوت اللون ويعرضها بشكل مفهوم وواضح.</p>
+  </div>
+  <div class="card">
+    <h3>خصوصية مطلقة</h3>
+    <p>يتم حذف الصورة فور انتهاء التحليل. لا تخزين ولا مشاركة.</p>
+  </div>
+  <div class="card">
+    <h3>قريباً</h3>
+    <p>توصيات أدق + متابعة التحسن (قبل/بعد) + باقات عناية شهرية تصل للبيت.</p>
+  </div>
+</section>
+
+<section class="upload" id="start">
+  <div class="upload-card">
+    <h2>ابدئي التحليل الآن</h2>
+    <p class="muted">ارفعي صورة وجه واضحة بإضاءة جيدة وبدون فلتر قوي.</p>
+
+    <form class="form" method="POST" enctype="multipart/form-data">
+      <label class="filebox">
+        <input type="file" name="image" accept=".jpg,.jpeg,.png" required>
+        <span>اختاري صورة (JPG/PNG)</span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" name="agree" required>
+        أوافق على <a href="{{ url_for('privacy') }}">سياسة الخصوصية</a> وأفهم أن التحليل تجميلي وليس طبيًا.
+      </label>
+
+      <button class="btn btn-primary" type="submit">حلّل بشرتي الآن</button>
+    </form>
+
+    <div class="links">
+      <a href="{{ url_for('privacy') }}">سياسة الخصوصية</a>
+      <a href="{{ url_for('terms') }}">شروط الاستخدام</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

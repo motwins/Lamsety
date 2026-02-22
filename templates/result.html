@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}نتيجة التحليل - Lamsety.AI{% endblock %}
+{% block content %}
+
+{# score safe: رقم صحيح بين 0 و 100 #}
+{% set s = (score or 0)|float %}
+{% if s < 0 %}{% set s = 0 %}{% endif %}
+{% if s > 100 %}{% set s = 100 %}{% endif %}
+{% set s_int = s|round(0, 'floor')|int %}
+
+<section class="result">
+  <div class="result-hero">
+    <div>
+      <h1>نتيجة تحليل بشرتك</h1>
+      <p class="muted">{{ summary_ar or "" }}</p>
+    </div>
+
+    <div class="scorebox">
+      <div class="score-title">مؤشر تفاوت اللون</div>
+
+      <div class="progress"
+           aria-label="مؤشر تفاوت اللون"
+           role="progressbar"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="{{ s_int }}">
+        <div class="progress-bar" style="width: {{ s_int }}%;"></div>
+      </div>
+
+      <div class="score-val">{{ s_int }}%</div>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="card">
+      <h3>تفاصيل المؤشرات الرقمية</h3>
+      <ul class="metrics">
+        <li><span>شدة التصبغ:</span><b>{{ "%.2f"|format((metrics or {}).get("pigmentation_severity", 0)) }}</b></li>
+        <li><span>تفاوت اللون:</span><b>{{ "%.2f"|format((metrics or {}).get("unevenness_score", 0)) }}</b></li>
+        <li><span>نسبة البقع الداكنة:</span><b>{{ "%.2f"|format((metrics or {}).get("spot_ratio", 0)) }}</b></li>
+        <li><span>فرق اللون (mean Δ):</span><b>{{ "%.2f"|format((metrics or {}).get("mean_delta", 0)) }}</b></li>
+        <li><span>سطوع الإضاءة (std L):</span><b>{{ "%.2f"|format((metrics or {}).get("std_L", 0)) }}</b></li>
+      </ul>
+      <p class="tiny muted">هذه القيم تتغير فعلياً حسب الصورة، وهذا هو “الدليل” للعميل أن التحليل ليس ثابتًا.</p>
+    </div>
+
+    <div class="card">
+      <h3>التصنيف</h3>
+      <div class="tags">
+        <span class="tag">{{ (labels or {}).get("pigmentation_label_ar", "") }}</span>
+        <span class="tag">{{ (labels or {}).get("tone_evenness_label_ar", "") }}</span>
+      </div>
+
+      <hr class="sep">
+
+      <h3>توصيات عناية تجميلية</h3>
+      <ul class="bullets">
+        <li>واقي شمس يوميًا +SPF 50 (أساسي لتوحيد اللون).</li>
+        <li>سيروم فيتامين C صباحًا (للتفتيح التدريجي).</li>
+        <li>مرطب مناسب + نوم كافي لتقليل الإجهاد على البشرة.</li>
+      </ul>
+
+      <h3 style="margin-top:14px;">توصيات مكياج مناسبة</h3>
+      <ul class="bullets">
+        <li>Primer خفيف لتنعيم الملمس.</li>
+        <li>Corrector خوخي/برتقالي للبقع الداكنة (حسب الدرجة).</li>
+        <li>فاونديشن بلمسة طبيعية + تثبيت خفيف.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="{{ url_for('index_get') }}#start">حلّلي صورة أخرى</a>
+  </div>
+</section>
+
+{% endblock %}

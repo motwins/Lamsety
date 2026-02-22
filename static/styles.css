@@ -1,0 +1,380 @@
+/* =========================
+   Lamsety.AI - Global Styles
+   Arabic + Saudi vibe (Emerald/Gold)
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap');
+
+:root{
+  --bg1:#07101d;
+  --bg2:#0a2230;
+  --bg3:#0b3b2e;       /* سعودي أخضر */
+  --card: rgba(255,255,255,.06);
+  --stroke: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.72);
+
+  --gold1:#f6d36b;
+  --gold2:#caa03f;
+  --emerald:#19c37d;
+
+  --radius: 20px;
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+
+/* reset */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: "Noto Kufi Arabic", system-ui, -apple-system, Segoe UI, Tahoma, Arial, sans-serif;
+  direction: rtl;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 75% 0%, rgba(25,195,125,.25), transparent 55%),
+    radial-gradient(900px 500px at 20% 0%, rgba(246,211,107,.18), transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  overflow-x:hidden;
+}
+
+/* container */
+.container{
+  width:min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 24px 0 70px;
+}
+
+/* topbar */
+.topbar{
+  position: sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.20));
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.topbar-inner{
+  width:min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 14px 0;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap:14px;
+}
+
+/* brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color: var(--text);
+}
+.brand-mark{
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 0 35px rgba(246,211,107,.14);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.brand-mark img{
+  width: 26px;   /* مهم: يمنع اللوقو يكبر */
+  height: 26px;
+  object-fit: contain;
+  display:block;
+}
+
+.brand-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.brand-text b{
+  font-size: 14px;
+  letter-spacing:.2px;
+}
+.brand-text span{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* badge */
+.badge{
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.85);
+}
+
+/* hero */
+.hero{
+  margin-top: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 38px 28px;
+  position: relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(500px 200px at 70% 10%, rgba(246,211,107,.20), transparent 60%),
+    radial-gradient(500px 220px at 30% 0%, rgba(25,195,125,.22), transparent 60%);
+  pointer-events:none;
+}
+.hero > *{ position:relative; }
+
+.hero h1{
+  margin:0 0 10px;
+  font-size: clamp(26px, 4.2vw, 44px);
+  font-weight: 800;
+}
+.hero p{
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, var(--gold1), var(--gold2));
+  color: #17120a;
+  text-decoration:none;
+  font-weight: 800;
+  cursor:pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  box-shadow: 0 12px 34px rgba(202,160,63,.22);
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(202,160,63,.30);
+  filter: brightness(1.02);
+}
+.btn.secondary{
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  box-shadow:none;
+}
+
+/* pills */
+.pills{
+  margin-top: 16px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.pill{
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+}
+
+/* grid cards */
+.grid{
+  margin-top: 18px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+.card h3{
+  margin:0 0 6px;
+  font-size: 14px;
+}
+.card p{
+  margin:0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* upload section */
+.upload{
+  margin-top: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.upload h2{
+  margin:0 0 10px;
+  font-size: 16px;
+}
+.file{
+  width:100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0,0,0,.18);
+  border: 1px dashed rgba(255,255,255,.18);
+  color: rgba(255,255,255,.85);
+}
+.check{
+  display:flex;
+  gap: 10px;
+  align-items:flex-start;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.check a{
+  color: rgba(246,211,107,.95);
+  text-decoration:none;
+}
+.links{
+  margin-top: 10px;
+  display:flex;
+  gap: 14px;
+}
+.links a{
+  color: rgba(255,255,255,.70);
+  text-decoration:none;
+  font-size: 12px;
+}
+
+/* results */
+.section-title{
+  margin: 18px 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.result-hero{
+  margin-top: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+}
+.kpi{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 14px;
+  align-items:center;
+}
+.kpi h2{
+  margin:0 0 6px;
+  font-size: 22px;
+}
+.kpi p{
+  margin:0;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+}
+.progress{
+  width:100%;
+  height: 12px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 999px;
+  overflow:hidden;
+}
+.progress > div{
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--gold1));
+}
+.kpi .score{
+  font-size: 30px;
+  font-weight: 900;
+  text-align:left;
+}
+
+/* tables/list */
+.metrics{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.metric{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 14px 14px;
+}
+.metric b{ display:block; font-size: 13px; }
+.metric span{ color: var(--muted); font-size: 12px; }
+
+.list{
+  margin: 10px 0 0;
+  padding: 0 18px 0 0;
+  color: rgba(255,255,255,.85);
+  line-height: 1.9;
+  font-size: 13px;
+}
+.note{
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  color: rgba(255,255,255,.75);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* footer */
+.footer{
+  margin-top: 18px;
+  text-align:center;
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+}
+
+/* responsive */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr; }
+  .metrics{ grid-template-columns: 1fr; }
+  .kpi{ grid-template-columns: 1fr; }
+  .kpi .score{ text-align:right; }
+}
+/* === HARD FIX: stop logo from taking full page === */
+img { max-width: 100%; height: auto; }
+
+/* logo in header/topbar only */
+.topbar .logo,
+.navbar .logo,
+.brand-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* if any old rule makes logo full width, crush it */
+img[src*="logo.png"], img[src*="logo"]{
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+}
